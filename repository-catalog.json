@@ -1,26 +1,25 @@
 {
-  "catalog_version": "1.0.1",
+  "catalog_version": "1.0.2",
   "catalog_name": "Frangel Barrera — Public Repository Catalog",
   "owner": "frangelbarrera",
   "scope": {
-    "included": "Public repositories owned by frangelbarrera, excluding the profile index repository itself.",
-    "fork_policy": "Forks created for pull requests and unrelated upstream mirrors are excluded. The wstg fork is included as the sole explicitly allowed exception because it is the maintained Spanish translation project.",
-    "private_repositories": "Excluded.",
-    "claims_policy": "Descriptions are limited to repository metadata and README-supported facts. Maturity is not_assessed unless the repository explicitly identifies a research, curated, translation, prototype, or early-stage role. References to standards or frameworks describe ongoing alignment work where documented and do not imply certification or regulatory compliance."
+    "included": "Public repositories owned by frangelbarrera, excluding the profile index repository itself. The catalog contains 21 reviewed project entries as of 2026-12-04.",
+    "fork_policy": "Temporary pull-request forks and unrelated upstream mirrors are excluded. The wstg repository is the sole fork exception because it is maintained as the Spanish translation of the OWASP Web Security Testing Guide.",
+    "private_repositories": "Private repositories are excluded and are not listed in this catalog.",
+    "claims_policy": "Summaries are limited to public repository metadata, README content, and relevant public documentation. Maturity labels are conservative. References to standards describe project scope or guidance and do not imply certification, compliance, production readiness, or independently verified security coverage."
   },
   "taxonomy": {
-    "curated_lists_and_directories": "Editorial lists, directories, and guides.",
+    "curated_lists_and_directories": "Editorial lists, directories, field guides, and curated references.",
     "ai_agents_and_agent_infrastructure": "Agent runtimes, orchestration, control planes, and MCP infrastructure.",
-    "osint_and_threat_intelligence": "Open-source intelligence, investigation, and cyber-threat-intelligence projects.",
-    "network_and_infrastructure_security": "Network, cloud, Windows, and infrastructure security tools.",
-    "ics_ot_and_scada_security": "Industrial control systems, OT, SCADA, and related security work.",
-    "application_and_ai_security": "Application security, AI security, phishing defense, and code-security tooling.",
-    "malware_and_binary_analysis": "Malware analysis, reverse engineering, and defensive research.",
-    "research_and_evaluations": "Evaluations, benchmarks, and research-oriented artifacts.",
-    "software_quality_and_developer_tools": "Developer productivity and software-quality tooling.",
-    "open_source_translations_and_documentation": "Translations and documentation-maintenance projects.",
-    "software_and_product_prototypes": "Application prototypes and reusable software foundations.",
-    "cloud_and_infrastructure_security": "Cloud, Windows, and infrastructure security tools."
+    "osint_and_threat_intelligence": "Open-source intelligence, investigation workflows, and cyber-threat-intelligence projects.",
+    "network_and_infrastructure_security": "Network reconnaissance, endpoint configuration assessment, and infrastructure security tools.",
+    "ics_ot_and_scada_security": "Industrial control systems, operational technology, SCADA, and industrial security work.",
+    "application_and_ai_security": "Application security, AI security, phishing defense, secret detection, and code-security tooling.",
+    "research_and_evaluations": "Research-oriented software, reproducible experiments, and evaluation artifacts.",
+    "software_quality_and_developer_tools": "Developer productivity, test effectiveness, static analysis, and software-quality tooling.",
+    "open_source_translations_and_documentation": "Community translations and documentation-maintenance projects.",
+    "software_and_product_prototypes": "Application prototypes, reference implementations, and reusable software foundations.",
+    "cloud_and_infrastructure_security": "Cloud configuration assessment and infrastructure security tools."
   },
   "entries": [
     {
@@ -29,12 +28,15 @@
       "visibility": "public",
       "primary_category": "osint_and_threat_intelligence",
       "secondary_categories": [
-        "privacy_and_local_first"
+        "privacy_and_local_first",
+        "investigation",
+        "geospatial_analysis"
       ],
       "project_type": "software",
-      "summary": "Local-first OSINT platform for investigators, presented by the repository as open-source and privacy-centric.",
+      "summary": "Local-first OSINT workspace for investigations, combining an entity relationship graph, timelines, evidence management, report export, native OSINT lookups, and optional queries through user-configured LLM providers.",
       "technologies": [
-        "TypeScript"
+        "TypeScript",
+        "Next.js"
       ],
       "maturity": "not_assessed",
       "license": "Apache-2.0",
@@ -43,12 +45,16 @@
         "repository_readme",
         "github_metadata"
       ],
-      "last_verified": "2026-10-03",
+      "last_verified": "2026-12-04",
       "capabilities": [
-        "OSINT workflows",
-        "investigative workspace"
+        "OSINT case workspace",
+        "Entity and relationship graph",
+        "Timeline and evidence management",
+        "Native OSINT lookups",
+        "Multi-provider LLM integration",
+        "Markdown, HTML, and PDF report export"
       ],
-      "caveat": "Capabilities and production readiness were not independently benchmarked."
+      "caveat": "Provider keys are stored in browser IndexedDB as Base64-encoded values, not encrypted at rest. Treat the browser profile and local investigation data as sensitive."
     },
     {
       "name": "aegistrace-threat-intelligence",
@@ -60,7 +66,7 @@
         "data_pipelines"
       ],
       "project_type": "software",
-      "summary": "Python CTI pipeline that collects and enriches IoCs from five feeds, produces Plotly and CSV outputs, and forecasts seven-day threat trends.",
+      "summary": "Python cyber-threat-intelligence pipeline that collects IoCs from open-source feeds, enriches indicators, generates interactive Plotly and CSV outputs, and produces seven-day ARIMA trend forecasts.",
       "technologies": [
         "Python"
       ],
@@ -71,15 +77,16 @@
         "repository_readme",
         "github_metadata"
       ],
-      "last_verified": "2026-10-03",
+      "last_verified": "2026-12-04",
       "capabilities": [
-        "IoC collection",
-        "feed enrichment",
-        "dashboard",
+        "IoC collection and extraction",
+        "Feed enrichment",
+        "Plotly dashboard",
         "CSV export",
-        "trend forecasting"
+        "ARIMA forecasting",
+        "CLI and Python library interface"
       ],
-      "caveat": "Forecasts and feed quality require independent validation."
+      "caveat": "When the local history is empty, the forecast uses a deterministic synthetic fallback. Feed availability, enrichment quality, and forecast value depend on the selected sources and collected data."
     },
     {
       "name": "agentic-harness",
@@ -88,10 +95,11 @@
       "primary_category": "ai_agents_and_agent_infrastructure",
       "secondary_categories": [
         "llm_workflows",
-        "mcp"
+        "mcp",
+        "auditability"
       ],
       "project_type": "software",
-      "summary": "Python agent harness for auditable, cost-controlled LLM workflows using YAML playbooks and MCP server support.",
+      "summary": "Python harness for policy-driven LLM workflows using YAML manuals and playbooks, specialist routing, cost controls, audit logs, benchmarks, and MCP server integration.",
       "technologies": [
         "Python"
       ],
@@ -102,14 +110,16 @@
         "repository_readme",
         "github_metadata"
       ],
-      "last_verified": "2026-10-03",
+      "last_verified": "2026-12-04",
       "capabilities": [
-        "YAML playbooks",
-        "workflow execution",
-        "cost controls",
-        "MCP support"
+        "YAML manuals and playbooks",
+        "Specialist and task routing",
+        "Cost and execution controls",
+        "Audit logging",
+        "Benchmark runner",
+        "MCP server"
       ],
-      "caveat": "Not represented as production-ready without an independent operational review."
+      "caveat": "The README distinguishes released functionality from planned features; check the feature-status table before relying on an individual capability."
     },
     {
       "name": "Artificial-Intelligence-Universe",
@@ -122,7 +132,7 @@
         "learning_resources"
       ],
       "project_type": "curated_directory",
-      "summary": "Curated directory of AI tools, agents, LLMs, MCP servers, and learning resources.",
+      "summary": "Curated directory of AI tools, agents, large language models, MCP servers, development resources, and learning materials.",
       "technologies": [],
       "maturity": "curated",
       "license": "MIT",
@@ -131,12 +141,14 @@
         "repository_readme",
         "github_metadata"
       ],
-      "last_verified": "2026-10-03",
+      "last_verified": "2026-12-04",
       "capabilities": [
         "Editorial categorization",
-        "resource discovery"
+        "AI resource discovery",
+        "Tool and model references",
+        "Community contributions"
       ],
-      "caveat": "Entries are curated references; inclusion is not an endorsement."
+      "caveat": "Directory entries and product details are time-sensitive. Verify availability, licensing, pricing, and current capabilities with the original providers."
     },
     {
       "name": "awesome-ai-agents",
@@ -146,10 +158,11 @@
       "secondary_categories": [
         "ai_agents",
         "mcp",
-        "evaluations"
+        "evaluations",
+        "security"
       ],
       "project_type": "curated_list",
-      "summary": "Curated list of AI agent frameworks, coding and automation agents, MCP servers, and evaluation tools.",
+      "summary": "Curated index of AI agent frameworks, coding and automation agents, security tools, autonomous workflows, MCP servers, and evaluation resources.",
       "technologies": [],
       "maturity": "curated",
       "license": "CC0-1.0",
@@ -158,12 +171,14 @@
         "repository_readme",
         "github_metadata"
       ],
-      "last_verified": "2026-10-03",
+      "last_verified": "2026-12-04",
       "capabilities": [
-        "Repository discovery",
-        "editorial curation"
+        "Agent framework discovery",
+        "Coding and automation agent references",
+        "Security and guardrail resources",
+        "Evaluation benchmarks"
       ],
-      "caveat": "Entries are curated references; project status belongs to each linked project."
+      "caveat": "Listings are editorial references, not endorsements or guarantees. Verify project maintenance, license, security posture, and supported versions before adoption."
     },
     {
       "name": "Awesome-Hacking-with-AI",
@@ -172,13 +187,13 @@
       "primary_category": "curated_lists_and_directories",
       "secondary_categories": [
         "ai_security",
-        "security_research"
+        "security_research",
+        "red_teaming",
+        "defensive_security"
       ],
       "project_type": "curated_guide",
-      "summary": "Curated guide to AI-powered offensive security, red-team operations, prompt injection, and adversarial AI research.",
-      "technologies": [
-        "Python"
-      ],
+      "summary": "Evidence-led guide to AI for security and security for AI systems, covering authorized testing, application security, AI red teaming, agent safety, MCP security, evaluation, and detection engineering.",
+      "technologies": [],
       "maturity": "curated",
       "license": "MIT",
       "source_basis": [
@@ -186,12 +201,15 @@
         "repository_readme",
         "github_metadata"
       ],
-      "last_verified": "2026-10-03",
+      "last_verified": "2026-12-04",
       "capabilities": [
-        "Resource curation",
-        "security research references"
+        "AI security references",
+        "AI-assisted security resources",
+        "Agent and MCP security",
+        "Red-team and evaluation resources",
+        "Detection and defensive engineering references"
       ],
-      "caveat": "The guide is for lawful, authorized research; inclusion is not an endorsement."
+      "caveat": "Practical testing must remain authorized and within scope. Resource inclusion is not an endorsement; validate source material and current tool behavior."
     },
     {
       "name": "Cloud-Misconfig-Scanner",
@@ -200,12 +218,14 @@
       "primary_category": "cloud_and_infrastructure_security",
       "secondary_categories": [
         "cloud_security",
-        "cli"
+        "cli",
+        "configuration_auditing"
       ],
       "project_type": "security_tool",
-      "summary": "Python CLI for detecting AWS S3 storage misconfigurations; Azure Blob and GCP Storage are described as roadmap items.",
+      "summary": "Python CLI for detecting cloud-storage misconfigurations, with real AWS S3 API scanning and rule-based JSON/HTML reporting.",
       "technologies": [
-        "Python"
+        "Python",
+        "boto3"
       ],
       "maturity": "not_assessed",
       "license": "MIT",
@@ -214,12 +234,15 @@
         "repository_readme",
         "github_metadata"
       ],
-      "last_verified": "2026-10-03",
+      "last_verified": "2026-12-04",
       "capabilities": [
-        "AWS S3 scanning",
-        "misconfiguration detection"
+        "AWS S3 configuration checks",
+        "Read-only credential-based scanning",
+        "Simulated mode for repeatable tests",
+        "JSON and HTML reports",
+        "Pytest and CI checks"
       ],
-      "caveat": "Do not infer Azure or GCP support from the roadmap."
+      "caveat": "AWS S3 is the implemented real provider. Azure Blob and GCP Storage are simulated roadmap integrations; the package description currently names them more broadly than the README's implementation status."
     },
     {
       "name": "code-review-agent-mcp",
@@ -229,10 +252,11 @@
       "secondary_categories": [
         "code_review",
         "owasp",
-        "mcp"
+        "mcp",
+        "static_analysis"
       ],
       "project_type": "mcp_server",
-      "summary": "MCP server for AI-assisted code review, including bug detection and OWASP Top 10 security checks, with configurable harshness.",
+      "summary": "Python MCP server for AI-assisted review of code snippets, files, Git diffs, and commits, with bug analysis and OWASP Top 10-oriented security checks.",
       "technologies": [
         "Python"
       ],
@@ -243,13 +267,15 @@
         "repository_readme",
         "github_metadata"
       ],
-      "last_verified": "2026-10-03",
+      "last_verified": "2026-12-04",
       "capabilities": [
-        "Code review",
-        "security checks",
-        "MCP integration"
+        "MCP tools for code review",
+        "Snippet and file review",
+        "Git diff and commit review",
+        "Finding severity and line references",
+        "Regression benchmarks"
       ],
-      "caveat": "Review findings require human validation; no claim of complete vulnerability detection is made."
+      "caveat": "Model-generated findings require human validation and do not constitute complete vulnerability detection. The README currently positions the review style as deliberately blunt rather than as a calibrated security verdict."
     },
     {
       "name": "DidILeak",
@@ -258,10 +284,12 @@
       "primary_category": "application_and_ai_security",
       "secondary_categories": [
         "privacy",
-        "secret_scanning"
+        "secret_scanning",
+        "llm_security",
+        "pii_detection"
       ],
       "project_type": "security_tool",
-      "summary": "Local-first scanner for detecting leaked API keys, PII, and credentials in selected LLM chat histories, with an HTML dashboard and rotation guidance.",
+      "summary": "Local-first Python scanner for finding API keys, tokens, credentials, and selected PII in exported LLM chat histories, with CLI triage, rotation guidance, and HTML, Markdown, and JSON reports.",
       "technologies": [
         "Python"
       ],
@@ -272,14 +300,51 @@
         "repository_readme",
         "github_metadata"
       ],
-      "last_verified": "2026-10-03",
+      "last_verified": "2026-12-04",
       "capabilities": [
-        "Local scanning",
-        "secret detection",
-        "PII detection",
-        "HTML dashboard"
+        "Chat-history scanning",
+        "Credential pattern detection",
+        "Selected PII detection",
+        "CLI and terminal workflow",
+        "HTML, Markdown, and JSON reports",
+        "Secret rotation guidance"
       ],
-      "caveat": "Detection coverage depends on supported export formats and patterns."
+      "caveat": "Detection depends on supported export formats and patterns. The JSON report can contain full secret values; protect generated reports as sensitive incident-response artifacts."
+    },
+    {
+      "name": "HACK-THE-MIRROR",
+      "url": "https://github.com/frangelbarrera/HACK-THE-MIRROR",
+      "visibility": "public",
+      "primary_category": "ics_ot_and_scada_security",
+      "secondary_categories": [
+        "network_and_infrastructure_security",
+        "iot_security",
+        "mcp",
+        "defensive_security"
+      ],
+      "project_type": "defensive_assessment_platform",
+      "summary": "Operator-controlled defensive assessment platform for declarative digital twins, operator-supplied offline evidence, passive telemetry, and explicitly approved bounded read-only live inspections, with MCP and Python package support.",
+      "technologies": [
+        "Python",
+        "TypeScript"
+      ],
+      "maturity": "early_stage",
+      "license": "MIT",
+      "source_basis": [
+        "repository_description",
+        "repository_readme",
+        "github_metadata"
+      ],
+      "last_verified": "2026-12-04",
+      "capabilities": [
+        "Digital-twin assessment",
+        "Offline evidence analysis",
+        "Passive telemetry normalization",
+        "Bounded read-only live inspection with operator approval",
+        "MCP integration",
+        "Curated vulnerability and technology knowledge"
+      ],
+      "caveat": "The project is in Alpha. The README separates the broader product vision from implemented functionality; use SECURITY.md and the coverage matrix to determine the current supported scope. It is not an exploitation framework or a substitute for an authorized assessment."
     },
     {
       "name": "ICS-Cybersecurity-Audit",
@@ -289,10 +354,11 @@
       "secondary_categories": [
         "scada",
         "compliance",
-        "defensive_security"
+        "defensive_security",
+        "industrial_safety"
       ],
       "project_type": "audit_framework",
-      "summary": "Framework for industrial ICS/OT and SCADA cybersecurity audits covering PLC, Modbus, IEC 62443, and NIST 800-82 references.",
+      "summary": "Industrial control systems and OT/SCADA cybersecurity audit framework covering PLC environments, industrial protocols, security architecture, audit evidence, remediation planning, and references to IEC 62443 and NIST SP 800-82.",
       "technologies": [],
       "maturity": "not_assessed",
       "license": "MIT",
@@ -301,13 +367,16 @@
         "repository_readme",
         "github_metadata"
       ],
-      "last_verified": "2026-10-03",
+      "last_verified": "2026-12-04",
       "capabilities": [
-        "Audit guidance",
-        "ICS/OT references",
-        "control mapping"
+        "ICS/OT audit methodology",
+        "Purdue-model security review",
+        "Industrial protocol guidance",
+        "PLC and HMI hardening references",
+        "Audit evidence and remediation mapping",
+        "Safety-aware assessment guidance"
       ],
-      "caveat": "It is not represented as proof of regulatory or functional-safety compliance."
+      "caveat": "The main README quick-start refers to Wireshark profiles in tools/, while tools/README.md describes companion profiles and scripts as planned. Confirm those assets before treating them as delivered. Framework guidance does not establish certification or functional-safety compliance."
     },
     {
       "name": "industrial-scanner",
@@ -316,69 +385,11 @@
       "primary_category": "ics_ot_and_scada_security",
       "secondary_categories": [
         "network_security",
-        "scada"
+        "scada",
+        "pcap_analysis"
       ],
       "project_type": "security_tool",
-      "summary": "ICS/OT scanner for passive PCAP analysis and safe read-only Modbus scans, with JSON and HTML reporting.",
-      "technologies": [
-        "HTML"
-      ],
-      "maturity": "not_assessed",
-      "license": "MIT",
-      "source_basis": [
-        "repository_description",
-        "repository_readme",
-        "github_metadata"
-      ],
-      "last_verified": "2026-10-03",
-      "capabilities": [
-        "PCAP analysis",
-        "Modbus read-only scans",
-        "JSON reports",
-        "HTML dashboards"
-      ],
-      "caveat": "Read-only and safe-use claims should be validated against the current implementation and deployment context."
-    },
-    {
-      "name": "medical-saas-fullstack-boilerplate",
-      "url": "https://github.com/frangelbarrera/medical-saas-fullstack-boilerplate",
-      "visibility": "public",
-      "primary_category": "software_and_product_prototypes",
-      "secondary_categories": [
-        "healthcare_software",
-        "full_stack"
-      ],
-      "project_type": "boilerplate",
-      "summary": "Full-stack medical SaaS MVP boilerplate with AI scribe, role-based security, and PostgreSQL.",
-      "technologies": [
-        "TypeScript"
-      ],
-      "maturity": "prototype",
-      "license": "MIT",
-      "source_basis": [
-        "repository_description",
-        "repository_readme",
-        "github_metadata"
-      ],
-      "last_verified": "2026-10-03",
-      "capabilities": [
-        "AI scribe prototype",
-        "role-based access",
-        "PostgreSQL"
-      ],
-      "caveat": "A boilerplate is not a validated medical device or compliant healthcare deployment."
-    },
-    {
-      "name": "Network-Scanner",
-      "url": "https://github.com/frangelbarrera/Network-Scanner",
-      "visibility": "public",
-      "primary_category": "network_and_infrastructure_security",
-      "secondary_categories": [
-        "reconnaissance",
-        "network_security"
-      ],
-      "project_type": "security_tool",
-      "summary": "AI-assisted network reconnaissance and security assessment toolkit with nmap, Python, Flask, React, CLI, web UI, API, and PDF reports.",
+      "summary": "Python read-only ICS/OT analyzer combining active read-only Modbus/TCP probes with passive PCAP analysis for Siemens S7Comm and DNP3, producing JSON and HTML reports.",
       "technologies": [
         "Python"
       ],
@@ -389,15 +400,92 @@
         "repository_readme",
         "github_metadata"
       ],
-      "last_verified": "2026-10-03",
+      "last_verified": "2026-12-04",
       "capabilities": [
-        "nmap integration",
-        "CLI",
-        "web UI",
-        "API",
-        "PDF reports"
+        "Modbus/TCP read-only probes",
+        "Passive S7Comm PCAP analysis",
+        "Passive DNP3 PCAP analysis",
+        "JSON reports",
+        "HTML dashboards",
+        "Unified CLI"
       ],
-      "caveat": "Use only on authorized networks; assessment results require analyst review."
+      "caveat": "The README identifies this as a research and education tool and requires explicit written authorization before use in production OT. Read-only probes still generate traffic and must be assessed against asset and process constraints."
+    },
+    {
+      "name": "medical-saas-fullstack-boilerplate",
+      "url": "https://github.com/frangelbarrera/medical-saas-fullstack-boilerplate",
+      "visibility": "public",
+      "primary_category": "software_and_product_prototypes",
+      "secondary_categories": [
+        "healthcare_software",
+        "full_stack",
+        "application_security",
+        "privacy"
+      ],
+      "project_type": "full_stack_boilerplate",
+      "summary": "Full-stack clinical SaaS reference implementation using React, TypeScript, PostgreSQL, and Prisma, with tenant isolation, role and care-team authorization, an audit trail, governed AI drafts, privacy workflows, and read-only FHIR mappings.",
+      "technologies": [
+        "TypeScript",
+        "React",
+        "PostgreSQL",
+        "Prisma"
+      ],
+      "maturity": "prototype",
+      "license": "MIT",
+      "source_basis": [
+        "repository_description",
+        "repository_readme",
+        "github_metadata"
+      ],
+      "last_verified": "2026-12-04",
+      "capabilities": [
+        "Multi-tenant data model",
+        "PostgreSQL row-level security",
+        "Role and care-team access controls",
+        "Tamper-evident audit trail",
+        "Field-level encryption",
+        "Governed AI drafting and PHI redaction",
+        "Read-only FHIR mapping",
+        "Unit, integration, authorization, and E2E test suites"
+      ],
+      "caveat": "The project explicitly states that it is not certified HIPAA, GDPR, FADP, or ISO 27001 compliant. It uses synthetic seed data and is not a validated clinical deployment or medical device; real PHI requires independent legal, clinical, security, and operational review."
+    },
+    {
+      "name": "Network-Scanner",
+      "url": "https://github.com/frangelbarrera/Network-Scanner",
+      "visibility": "public",
+      "primary_category": "network_and_infrastructure_security",
+      "secondary_categories": [
+        "reconnaissance",
+        "network_security",
+        "vulnerability_assessment"
+      ],
+      "project_type": "security_tool",
+      "summary": "AI-assisted network reconnaissance and security assessment toolkit combining DNS, WHOIS, subdomain and port discovery, selected web checks, CLI, web interface, API, structured reports, and optional AI-assisted analysis.",
+      "technologies": [
+        "Python",
+        "React",
+        "TypeScript"
+      ],
+      "maturity": "not_assessed",
+      "license": "MIT",
+      "source_basis": [
+        "repository_description",
+        "repository_readme",
+        "github_metadata"
+      ],
+      "last_verified": "2026-12-04",
+      "capabilities": [
+        "DNS and WHOIS lookups",
+        "Subdomain reconnaissance",
+        "Port scanning",
+        "Selected web vulnerability checks",
+        "CLI and web interface",
+        "API",
+        "PDF and structured reporting",
+        "Optional AI-assisted analysis"
+      ],
+      "caveat": "The README distinguishes implemented workflows from experimental or heuristic checks and requires manual validation. Browser UI state is stored locally rather than in a multi-user server-side workspace. Use only against authorized targets."
     },
     {
       "name": "osint-agent-skills",
@@ -407,12 +495,14 @@
       "secondary_categories": [
         "mcp",
         "knowledge_base",
-        "threat_intelligence"
+        "threat_intelligence",
+        "agent_workflows"
       ],
-      "project_type": "knowledge_base_and_mcp",
-      "summary": "OSINT knowledge base and MCP server for autonomous-agent workflows, including recon and threat-intelligence playbooks.",
+      "project_type": "knowledge_base_and_mcp_server",
+      "summary": "Structured OSINT knowledge base and MCP server for AI-agent workflows, combining investigation methodologies, tool registries, pivot playbooks, privacy guidance, evidence handling, and report templates.",
       "technologies": [
-        "JavaScript"
+        "JavaScript",
+        "Markdown"
       ],
       "maturity": "not_assessed",
       "license": "MIT",
@@ -421,13 +511,17 @@
         "repository_readme",
         "github_metadata"
       ],
-      "last_verified": "2026-10-03",
+      "last_verified": "2026-12-04",
       "capabilities": [
-        "OSINT playbooks",
-        "MCP server",
-        "agent integrations"
+        "OSINT system prompt and methodology",
+        "Pivot playbooks",
+        "MCP tool registry",
+        "Evidence and chain-of-custody guidance",
+        "Privacy and ethics rules",
+        "Structured intelligence report templates",
+        "Output-integrity verification"
       ],
-      "caveat": "Playbooks are informational tooling and do not guarantee investigative accuracy."
+      "caveat": "Agent outputs depend on real tool execution and source evidence. The repository's own methodology requires findings to be sourced and uncertainty or missing evidence to remain explicit."
     },
     {
       "name": "OSINT-BIBLE",
@@ -436,11 +530,16 @@
       "primary_category": "osint_and_threat_intelligence",
       "secondary_categories": [
         "ethics",
-        "investigation"
+        "investigation",
+        "geoint",
+        "threat_intelligence"
       ],
       "project_type": "curated_guide",
-      "summary": "OSINT compilation covering tools, procedures, methodologies, and ethics for lawful investigation and threat intelligence.",
-      "technologies": [],
+      "summary": "Extensive OSINT field guide covering investigation methodology, search and collection sources, verification, GEOINT, threat intelligence, operational security, ethics, and supporting command-line utilities.",
+      "technologies": [
+        "Python",
+        "Markdown"
+      ],
       "maturity": "curated",
       "license": "GPL-3.0",
       "source_basis": [
@@ -448,13 +547,17 @@
         "repository_readme",
         "github_metadata"
       ],
-      "last_verified": "2026-10-03",
+      "last_verified": "2026-12-04",
       "capabilities": [
-        "OSINT references",
-        "methodologies",
-        "ethics guidance"
+        "OSINT methodology",
+        "Investigation workflows",
+        "Source verification",
+        "GEOINT and specialized research",
+        "OPSEC and ethics guidance",
+        "Link audits",
+        "Supporting scripts"
       ],
-      "caveat": "References may change; users must verify legality, availability, and current behavior."
+      "caveat": "External tools, links, and collection methods change frequently. Verify current availability, source reliability, legality, terms of service, and privacy implications before use."
     },
     {
       "name": "phishing-detection-rnn-cnn",
@@ -463,12 +566,14 @@
       "primary_category": "application_and_ai_security",
       "secondary_categories": [
         "machine_learning",
-        "phishing_defense"
+        "phishing_defense",
+        "academic_research"
       ],
       "project_type": "research_software",
-      "summary": "Offline phishing-URL classifier with Flask UI and CLI, trained on lexical URL features and accompanied by a reproducible training pipeline and model artifacts.",
+      "summary": "Offline phishing-URL classifier with a Flask interface, CLI, reproducible training pipeline, and model artifacts. The current main branch uses a compact MLP trained on lexical and structural URL features; the original CNN-LSTM thesis model is preserved in thesis-original.",
       "technologies": [
-        "Python"
+        "Python",
+        "TensorFlow"
       ],
       "maturity": "research",
       "license": "MIT",
@@ -477,14 +582,16 @@
         "repository_readme",
         "github_metadata"
       ],
-      "last_verified": "2026-10-03",
+      "last_verified": "2026-12-04",
       "capabilities": [
-        "Offline inference",
-        "Flask UI",
-        "CLI",
-        "training pipeline"
+        "Offline URL classification",
+        "Lexical and structural feature extraction",
+        "Flask web interface",
+        "CLI inference",
+        "Reproducible training",
+        "Preserved thesis-original CNN-LSTM implementation"
       ],
-      "caveat": "Lexical-only classification is not a complete phishing verdict or a substitute for analyst review."
+      "caveat": "The main-branch model uses URL-derived features only and does not inspect page content or runtime behavior. Reported metrics are dataset-specific and are not a guarantee of production phishing detection."
     },
     {
       "name": "secure-agent-orchestrator",
@@ -493,12 +600,15 @@
       "primary_category": "ai_agents_and_agent_infrastructure",
       "secondary_categories": [
         "security_automation",
-        "fastapi"
+        "fastapi",
+        "control_plane"
       ],
       "project_type": "software",
-      "summary": "FastAPI control plane for registering security agents and their command tasks. The repository explicitly describes it as early-stage and not production-hardened.",
+      "summary": "Early-stage FastAPI control plane for registering security agents and tracking command tasks, with authentication, API documentation, and a SQLite-backed service.",
       "technologies": [
-        "Python"
+        "Python",
+        "FastAPI",
+        "SQLite"
       ],
       "maturity": "early_stage",
       "license": "MIT",
@@ -507,71 +617,16 @@
         "repository_readme",
         "github_metadata"
       ],
-      "last_verified": "2026-10-03",
+      "last_verified": "2026-12-04",
       "capabilities": [
         "Agent registration",
-        "task control plane"
+        "Task metadata and status tracking",
+        "Authenticated API",
+        "OpenAPI documentation",
+        "SQLite persistence",
+        "Automated tests"
       ],
-      "caveat": "The repository explicitly says it is not a SOAR and not production-hardened."
-    },
-    {
-      "name": "Spyglass-malware-analysis",
-      "url": "https://github.com/frangelbarrera/Spyglass-malware-analysis",
-      "visibility": "public",
-      "primary_category": "malware_and_binary_analysis",
-      "secondary_categories": [
-        "defensive_security",
-        "reverse_engineering"
-      ],
-      "project_type": "security_tool",
-      "summary": "Malware-analysis and behavioral-monitoring platform with Frida instrumentation, PE static analysis, DNS-spoofing honeypot, and a web dashboard.",
-      "technologies": [
-        "Python"
-      ],
-      "maturity": "not_assessed",
-      "license": "MIT",
-      "source_basis": [
-        "repository_description",
-        "repository_readme",
-        "github_metadata"
-      ],
-      "last_verified": "2026-10-03",
-      "capabilities": [
-        "Frida instrumentation",
-        "PE analysis",
-        "DNS honeypot",
-        "web dashboard"
-      ],
-      "caveat": "Use in isolated lab environments and validate behavior before handling live samples."
-    },
-    {
-      "name": "StyxLoaderX-Injection-Research",
-      "url": "https://github.com/frangelbarrera/StyxLoaderX-Injection-Research",
-      "visibility": "public",
-      "primary_category": "malware_and_binary_analysis",
-      "secondary_categories": [
-        "windows_security",
-        "defensive_research"
-      ],
-      "project_type": "research_framework",
-      "summary": "Academic Windows x64 process-injection research framework covering direct syscalls, AES-256 obfuscation, and sandbox checks.",
-      "technologies": [
-        "C++"
-      ],
-      "maturity": "research",
-      "license": "GPL-3.0-or-later",
-      "source_basis": [
-        "repository_description",
-        "repository_readme",
-        "github_metadata"
-      ],
-      "last_verified": "2026-10-03",
-      "capabilities": [
-        "Process-injection research",
-        "Windows x64",
-        "evasion research"
-      ],
-      "caveat": "The repository is explicitly educational research only; use must be authorized and defensive."
+      "caveat": "The README explicitly states that this is not a SOAR and is not production-hardened. It does not implement command execution, an agent pull/push protocol, sandboxing, or agent heartbeat."
     },
     {
       "name": "trash-tests",
@@ -580,12 +635,14 @@
       "primary_category": "software_quality_and_developer_tools",
       "secondary_categories": [
         "testing",
-        "ci_cd"
+        "ci_cd",
+        "static_analysis"
       ],
       "project_type": "developer_tool",
-      "summary": "Test-effectiveness analyzer for JavaScript and TypeScript that detects no-assertion and trivial-assertion tests and can produce suite scores and PR reviews.",
+      "summary": "Deterministic JavaScript and TypeScript test-effectiveness analyzer that flags missing or weak assertions, produces review reports and suite scores, and integrates with GitHub Actions.",
       "technologies": [
-        "TypeScript"
+        "TypeScript",
+        "JavaScript"
       ],
       "maturity": "not_assessed",
       "license": "Apache-2.0",
@@ -594,14 +651,16 @@
         "repository_readme",
         "github_metadata"
       ],
-      "last_verified": "2026-10-03",
+      "last_verified": "2026-12-04",
       "capabilities": [
-        "Test analysis",
-        "suite scoring",
-        "PR review",
-        "Jest/Vitest/Mocha/Ava support"
+        "No-assertion detection",
+        "Trivial-assertion checks",
+        "Jest, Vitest, Mocha, and Ava support",
+        "CLI scanning",
+        "Coverage-aware analysis",
+        "GitHub Actions integration"
       ],
-      "caveat": "Scores are signals for review, not a complete measure of test quality."
+      "caveat": "Findings and scores are review signals, not a complete measure of test quality or proof that behavior is untested. For untrusted fork code, the README recommends pull_request rather than pull_request_target."
     },
     {
       "name": "WinSecureAuditor",
@@ -610,12 +669,14 @@
       "primary_category": "network_and_infrastructure_security",
       "secondary_categories": [
         "windows_security",
-        "compliance"
+        "configuration_auditing",
+        "cis_benchmarks"
       ],
       "project_type": "security_tool",
-      "summary": "Python CIS Benchmark auditor for Windows 10, Windows 11, and Windows Server with HTML and JSON compliance reports.",
+      "summary": "Python rule-based Windows security configuration auditor using CIS-derived profiles, with command-line and graphical interfaces and HTML/JSON assessment reports.",
       "technologies": [
-        "Python"
+        "Python",
+        "YAML"
       ],
       "maturity": "not_assessed",
       "license": "GPL-3.0",
@@ -624,13 +685,16 @@
         "repository_readme",
         "github_metadata"
       ],
-      "last_verified": "2026-10-03",
+      "last_verified": "2026-12-04",
       "capabilities": [
-        "CIS checks",
+        "Windows registry and policy checks",
+        "YAML rule profiles",
+        "CLI and GUI",
         "HTML reports",
-        "JSON reports"
+        "JSON reports",
+        "Remediation context"
       ],
-      "caveat": "Audit output is not a certification and should be interpreted with the applicable benchmark version."
+      "caveat": "The LICENSE file and GitHub metadata identify GPL-3.0, while the README badge states MIT. Reconcile the README badge with the actual license before relying on or redistributing the project. CIS-derived results are not a certification."
     },
     {
       "name": "wstg",
@@ -643,7 +707,7 @@
         "documentation"
       ],
       "project_type": "translation",
-      "summary": "Community-maintained Spanish translation of the OWASP Web Security Testing Guide.",
+      "summary": "Community-maintained Spanish translation of the OWASP Web Security Testing Guide, with technical terminology and the guide's document structure adapted for Spanish-speaking practitioners.",
       "technologies": [],
       "maturity": "translation",
       "license": "CC-BY-SA-4.0",
@@ -652,13 +716,14 @@
         "repository_readme",
         "github_metadata"
       ],
-      "last_verified": "2026-10-03",
+      "last_verified": "2026-12-04",
       "capabilities": [
         "Spanish technical translation",
-        "WSTG content maintenance"
+        "WSTG document coverage",
+        "Community maintenance"
       ],
-      "caveat": "This is a fork relationship; it is included because it is the relevant maintained translation project.",
-      "relationship": "fork maintained as a Spanish translation of OWASP WSTG"
+      "caveat": "This repository is a fork maintained as a translation. Check its revision against the corresponding OWASP upstream release before treating it as the current normative guide.",
+      "relationship": "Maintained fork providing a Spanish translation of OWASP WSTG."
     }
   ]
 }
