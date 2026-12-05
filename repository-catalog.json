@@ -325,8 +325,7 @@
       "project_type": "defensive_assessment_platform",
       "summary": "Operator-controlled defensive assessment platform for declarative digital twins, operator-supplied offline evidence, passive telemetry, and explicitly approved bounded read-only live inspections, with MCP and Python package support.",
       "technologies": [
-        "Python",
-        "TypeScript"
+        "Python"
       ],
       "maturity": "early_stage",
       "license": "MIT",
