@@ -10,13 +10,6 @@ I am progressively aligning the security, quality, and governance practices acro
 
 **Thesis:** [Modelo de detección de phishing en sitios web usando redes neuronales recurrentes y convolucionales](https://github.com/frangelbarrera/phishing-detection-rnn-cnn/tree/thesis-original)
 
-
-## Certifications & Training
-
-- Ethical Hacker (Cisco Networking Academy)
-- Artificial Intelligence Fundamentals (IBM SkillsBuild)
-- Cyber Intelligence Course (University of Salamanca)
-
 ## Open Source
 
 - 📄 **Documentation contributor** to [Palantir Blueprint](https://github.com/palantir/blueprint/pull/7742) — JSDoc for the `renderFilteredItems` utility, reviewed by maintainers and shipped in `@blueprintjs/select@6.1.0`.
