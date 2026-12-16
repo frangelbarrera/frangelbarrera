@@ -28,12 +28,3 @@ A structured index of my public projects, organized by domain, project type, and
 - [Review the catalog schema](./repository-catalog.schema.json)
 
 The catalog is based on repository metadata and documentation and does not claim production readiness, regulatory compliance, or complete security coverage unless a project explicitly documents those facts.
-
-## Languages
-
-- **Spanish:** Native
-- **English:** B2 (CEFR)
-
-## 🤝 Let's Collaborate!
-
-I'm always open to collaborating on interesting projects in cybersecurity, threat intelligence, and open source initiatives.
