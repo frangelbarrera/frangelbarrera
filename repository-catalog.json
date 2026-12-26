@@ -3,7 +3,7 @@
   "catalog_name": "Frangel Barrera — Public Repository Catalog",
   "owner": "frangelbarrera",
   "scope": {
-    "included": "Public repositories owned by frangelbarrera, excluding the profile index repository itself. The catalog contains 21 reviewed project entries as of 2026-12-04.",
+    "included": "Public repositories owned by frangelbarrera, excluding the profile index repository itself. The catalog contains 21 reviewed project entries, reverified on 2026-12-26.",
     "fork_policy": "Temporary pull-request forks and unrelated upstream mirrors are excluded. The wstg repository is the sole fork exception because it is maintained as the Spanish translation of the OWASP Web Security Testing Guide.",
     "private_repositories": "Private repositories are excluded and are not listed in this catalog.",
     "claims_policy": "Summaries are limited to public repository metadata, README content, and relevant public documentation. Maturity labels are conservative. References to standards describe project scope or guidance and do not imply certification, compliance, production readiness, or independently verified security coverage."
@@ -312,8 +312,8 @@
       "caveat": "Detection depends on supported export formats and patterns. The JSON report can contain full secret values; protect generated reports as sensitive incident-response artifacts."
     },
     {
-      "name": "HACK-THE-MIRROR",
-      "url": "https://github.com/frangelbarrera/HACK-THE-MIRROR",
+      "name": "Cyber-Defense-Skills",
+      "url": "https://github.com/frangelbarrera/Cyber-Defense-Skills",
       "visibility": "public",
       "primary_category": "ics_ot_and_scada_security",
       "secondary_categories": [
@@ -323,9 +323,10 @@
         "defensive_security"
       ],
       "project_type": "defensive_assessment_platform",
-      "summary": "Operator-controlled defensive assessment platform for declarative digital twins, operator-supplied offline evidence, passive telemetry, and explicitly approved bounded read-only live inspections, with MCP and Python package support.",
+      "summary": "Operator-governed, technology-agnostic cybersecurity assessment platform for authorized IT, cloud, IoT, and OT/ICS environments. Combines evidence-based discovery, threat intelligence, and risk assessment with policy-enforced AI/MCP workflows.",
       "technologies": [
-        "Python"
+        "Python",
+        "MCP"
       ],
       "maturity": "early_stage",
       "license": "MIT",
@@ -334,16 +335,16 @@
         "repository_readme",
         "github_metadata"
       ],
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-26",
       "capabilities": [
-        "Digital-twin assessment",
-        "Offline evidence analysis",
-        "Passive telemetry normalization",
-        "Bounded read-only live inspection with operator approval",
-        "MCP integration",
-        "Curated vulnerability and technology knowledge"
+        "Declarative digital-twin and offline evidence assessment",
+        "Source-attributed vulnerability and threat intelligence",
+        "Evidence-based asset and technology analysis",
+        "Policy-enforced, operator-approved read-only operations",
+        "Bounded TCP endpoint discovery",
+        "Local MCP interface for AI-assisted investigations"
       ],
-      "caveat": "The project is in Alpha. The README separates the broader product vision from implemented functionality; use SECURITY.md and the coverage matrix to determine the current supported scope. It is not an exploitation framework or a substitute for an authorized assessment."
+      "caveat": "The current release is Alpha. Supported inputs and operations are narrower than the long-term technology-agnostic scope; consult the README, SECURITY.md, and coverage documentation before relying on a specific assessment capability. Active checks require explicit operator authorization and can still affect fragile systems. The platform does not exploit targets or intentionally change their state."
     },
     {
       "name": "ICS-Cybersecurity-Audit",
