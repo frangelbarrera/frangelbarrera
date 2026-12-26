@@ -1,9 +1,9 @@
 {
-  "catalog_version": "1.0.2",
+  "catalog_version": "1.0.3",
   "catalog_name": "Frangel Barrera — Public Repository Catalog",
   "owner": "frangelbarrera",
   "scope": {
-    "included": "Public repositories owned by frangelbarrera, excluding the profile index repository itself. The catalog contains 21 reviewed project entries, reverified on 2026-12-26.",
+    "included": "A curated index of 21 reviewed public project entries owned by frangelbarrera, excluding the profile index repository itself. The catalog is not an exhaustive list of every public repository; entries are selected and reviewed individually.",
     "fork_policy": "Temporary pull-request forks and unrelated upstream mirrors are excluded. The wstg repository is the sole fork exception because it is maintained as the Spanish translation of the OWASP Web Security Testing Guide.",
     "private_repositories": "Private repositories are excluded and are not listed in this catalog.",
     "claims_policy": "Summaries are limited to public repository metadata, README content, and relevant public documentation. Maturity labels are conservative. References to standards describe project scope or guidance and do not imply certification, compliance, production readiness, or independently verified security coverage."
