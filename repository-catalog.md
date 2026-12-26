@@ -2,19 +2,19 @@
 
 This catalog indexes the public projects maintained under [frangelbarrera](https://github.com/frangelbarrera). It is intended to help technical reviewers, collaborators, and readers navigate the portfolio while keeping project scope and maturity descriptions precise.
 
-**Catalog version:** 1.0.2  
-**Last reviewed:** 2026-12-04  
-**Entries:** 21 public projects
+**Catalog version:** 1.0.3  
+**Last reviewed:** 2026-12-26  
+**Entries:** 21 reviewed public projects
 
 ## Scope
 
-The catalog includes public repositories owned by the account, excluding the profile index repository itself. It excludes private repositories, temporary pull-request forks, and unrelated upstream mirrors.
+The catalog is a curated index of selected public repositories owned by the account, excluding the profile index repository itself. It is not intended to be an exhaustive inventory of every public repository. Private repositories, temporary pull-request forks, and unrelated upstream mirrors are excluded.
 
 The `wstg` repository is the sole fork exception. It is maintained as a Spanish translation of the OWASP Web Security Testing Guide and is linked from the upstream project's translation list. Temporary contribution forks are not portfolio entries.
 
 ## Editorial rules
 
-Repository summaries are based on public GitHub metadata, README content, and relevant public project documentation reviewed on **2026-12-04**.
+Repository summaries are based on public GitHub metadata, README content, and relevant public project documentation. Each entry carries its own `last_verified` date; the Cyber Defense Skills entry was reviewed on **2026-12-26**, while existing entries retain their individual review dates.
 
 The catalog does not infer production readiness, regulatory compliance, certification, benchmark superiority, complete detection coverage, or security guarantees. Explicit project limitations are retained in each entry's `caveat` field where they materially affect interpretation.
 
@@ -39,6 +39,6 @@ Update each entry's `last_verified` value whenever its public sources are review
 
 ## Files
 
-- [`repository-catalog.json`](./repository-catalog.json): machine-readable catalog of the 21 public projects.
+- [`repository-catalog.json`](./repository-catalog.json): machine-readable catalog of the 21 reviewed public projects.
 - [`repository-catalog.schema.json`](./repository-catalog.schema.json): JSON Schema for catalog structure.
 - [`repository-catalog.md`](./repository-catalog.md): scope, editorial rules, and maintenance methodology.
